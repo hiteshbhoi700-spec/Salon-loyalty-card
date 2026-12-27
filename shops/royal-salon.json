@@ -1,0 +1,12 @@
+{
+  "name": "Royal Hair Salon",
+  "tagline": "6 cuts = 7th haircut FREE",
+  "instagram": "https://instagram.com/royalsalon",
+  "whatsapp": "https://wa.me/919999999999",
+  "upiId": "royalsalon@ybl",
+  "googleReviewUrl": "https://g.page/r/YOUR-SALON-REVIEW-LINK/review",
+  "showStampCard": true,
+  "goal": 6,
+  "rewardText": "6 cuts ke baad 7th haircut FREE",
+  "apiUrl": "https://long-haze-2dfc.hiteshbhoi700.workers.dev"
+}
