@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Salon Stamp Card</title>
+<style>
+  :root{--bg1:#2a0a1e;--bg2:#57153b;--gold:#e7b84b;--cream:#fff5dc;}
+  *{box-sizing:border-box}
+  body{
+    margin:0;min-height:100vh;display:flex;justify-content:center;align-items:center;
+    padding:18px;font-family:system-ui,sans-serif;color:var(--cream);
+    background:linear-gradient(170deg,var(--bg2),var(--bg1) 70%,#16040f);
+  }
+  .card{
+    width:100%;max-width:420px;background:rgba(255,248,235,.09);
+    border:1px solid rgba(231,184,75,.35);border-radius:26px;padding:22px;
+    box-shadow:0 20px 50px rgba(0,0,0,.35);
+  }
+  h1{margin:0;font-size:1.55rem;color:#ffe7a3;text-align:center;}
+  .sub{text-align:center;opacity:.88;font-size:.9rem;margin:6px 0 14px;}
+  .banner{
+    text-align:center;padding:8px 12px;border-radius:12px;font-size:.85rem;font-weight:700;
+    background:rgba(231,184,75,.16);border:1px solid rgba(231,184,75,.4);color:#ffe7a3;
+    margin-bottom:12px;
+  }
+  .row{display:flex;gap:8px;margin-bottom:10px;}
+  input{
+    flex:1;min-width:0;padding:11px 12px;border-radius:12px;
+    border:1px solid rgba(231,184,75,.35);background:rgba(0,0,0,.28);color:#fff;font-size:1rem;
+  }
+  button{
+    padding:11px 13px;border:0;border-radius:12px;font-weight:700;cursor:pointer;
+    background:var(--gold);color:#2a0a1e;white-space:nowrap;
+  }
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0;}
+  .slot{
+    aspect-ratio:1.15;border-radius:14px;display:grid;place-items:center;font-weight:800;
+    border:1px dashed rgba(231,184,75,.45);background:rgba(0,0,0,.22);font-size:.95rem;
+  }
+  .slot.done{border-style:solid;background:linear-gradient(135deg,#ffe7a3,#e7b84b);color:#2a0a1e;}
+  .slot.free{border-style:solid;border-color:#ffe7a3;background:rgba(231,184,75,.18);color:#ffe7a3;}
+  .slot.free.ready{background:linear-gradient(135deg,#fff2cc,#e7b84b);color:#2a0a1e;}
+  .msg{min-height:20px;font-size:.88rem;color:#ffe7a3;text-align:center;margin-top:6px;}
+  .staff{margin-top:16px;padding-top:14px;border-top:1px solid rgba(231,184,75,.25);}
+  .secondary{background:#fff5dc;color:#2a0a1e;}
+  .note{font-size:.78rem;opacity:.75;text-align:center;margin-top:10px;}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1 id="shopName">Salon Loyalty Card</h1>
+  <div class="sub" id="rewardText">6 cuts ke baad 7th haircut FREE</div>
+  <div class="banner" id="banner">10-digit mobile number daal kar Check dabayein</div>
+
+  <div class="row">
+    <input id="phone" type="tel" maxlength="10" placeholder="Mobile number (10 digits)">
+    <button id="checkBtn" type="button">Check</button>
+  </div>
+  <div class="row">
+    <input id="customerName" type="text" maxlength="40" placeholder="Customer ka naam (optional)">
+  </div>
+
+  <div class="grid" id="grid"></div>
+  <div class="msg" id="status">Stamps: 0 / 6</div>
+
+  <div class="staff">
+    <div class="sub" style="margin:0 0 8px;">Barber Counter Controls</div>
+    <div class="row">
+      <input id="pin" type="password" maxlength="6" placeholder="Barber PIN">
+      <button id="addBtn" type="button">+1 Cut</button>
+      <button id="redeemBtn" class="secondary" type="button">Free Redeem</button>
+    </div>
+    <div class="msg" id="msg"></div>
+  </div>
+
+  <div class="note">Rule: 1 saal me 6 stamps poore na hone par stamps expire/reset ho jaate hain.</div>
+</div>
+
+<script>
+const DEFAULT_API = "https://long-haze-2dfc.hiteshbhoi700.workers.dev";
+const params = new URLSearchParams(location.search);
+const shop = (params.get("shop") || "royal-salon").replace(/[^a-zA-Z0-9_-]/g, "").toLowerCase() || "royal-salon";
+
+let API = DEFAULT_API;
+let goal = 6;
+
+function renderSlots(stamps, g = goal, name = "", phone = "") {
+  const grid = document.getElementById("grid");
+  grid.innerHTML = "";
+  for (let i = 1; i <= g; i++) {
+    const d = document.createElement("div");
+    d.className = "slot" + (i <= stamps ? " done" : "");
+    d.textContent = i <= stamps ? `★ ${i}` : `Cut ${i}`;
+    grid.appendChild(d);
+  }
+  const freeSlot = document.createElement("div");
+  const ready = stamps >= g;
+  freeSlot.className = "slot free" + (ready ? " ready" : "");
+  freeSlot.textContent = ready ? "FREE ★" : "7th FREE";
+  grid.appendChild(freeSlot);
+
+  const label = name ? `${name}${phone ? ` (${phone})` : ""} — ` : "";
+  document.getElementById("status").textContent = `${label}Stamps: ${stamps} / ${g}`;
+  document.getElementById("banner").textContent = ready
+    ? "7th Haircut FREE unlocked! Counter par redeem karwayein."
+    : `${Math.max(0, g - stamps)} aur cuts par 7th haircut FREE`;
+}
+renderSlots(0, 6);
+
+fetch("./shops/" + encodeURIComponent(shop) + ".json", { cache: "no-store" })
+  .then(r => r.ok ? r.json() : null)
+  .then(cfg => {
+    if (!cfg) return;
+    if (cfg.apiUrl) API = cfg.apiUrl.replace(/\/+$/, "");
+    if (cfg.name) {
+      document.title = cfg.name + " – Stamp Card";
+      document.getElementById("shopName").textContent = cfg.name;
+    }
+    if (cfg.goal) {
+      goal = Number(cfg.goal) || 6;
+      renderSlots(0, goal);
+    }
+    if (cfg.rewardText) {
+      document.getElementById("rewardText").textContent = `Reward: ${cfg.rewardText}`;
+    }
+  })
+  .catch(() => {});
+
+async function loadCard() {
+  const phone = document.getElementById("phone").value.trim();
+  const msg = document.getElementById("msg");
+  msg.textContent = "Loading...";
+  const res = await fetch(`${API}/api/card?shop=${encodeURIComponent(shop)}&phone=${encodeURIComponent(phone)}`);
+  const data = await res.json();
+  if (!res.ok) { msg.textContent = data.error || "Error"; return; }
+  goal = data.shop.goal || 6;
+  document.getElementById("shopName").textContent = data.shop.name;
+  document.getElementById("rewardText").textContent = `Reward: ${data.shop.reward_text}`;
+  if (data.customerName) document.getElementById("customerName").value = data.customerName;
+  renderSlots(data.stamps, goal, data.customerName, phone);
+  msg.textContent = data.expiredReset
+    ? "1 saal pura hone par purane stamps expire ho gaye."
+    : `Redeemed: ${data.redeemedCount} baar`;
+}
+
+async function staffAction(endpoint) {
+  const phone = document.getElementById("phone").value.trim();
+  const name = document.getElementById("customerName").value.trim();
+  const pin = document.getElementById("pin").value.trim();
+  const msg = document.getElementById("msg");
+  const res = await fetch(`${API}${endpoint}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ shop, phone, name, pin })
+  });
+  const data = await res.json();
+  if (!res.ok) { msg.textContent = data.error || "Failed"; return; }
+  if (data.customerName) document.getElementById("customerName").value = data.customerName;
+  renderSlots(data.stamps, goal, data.customerName, phone);
+  msg.textContent = endpoint.includes("redeem")
+    ? "7th Free Haircut redeem ho gaya!"
+    : (data.freeReady ? "6/6 poore! Ab 7th haircut FREE hai." : "+1 Stamp lag gaya!");
+}
+
+document.getElementById("checkBtn").onclick = loadCard;
+document.getElementById("addBtn").onclick = () => staffAction("/api/stamp");
+document.getElementById("redeemBtn").onclick = () => staffAction("/api/redeem");
+</script>
+</body>
+</html>
