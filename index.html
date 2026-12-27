@@ -3,148 +3,154 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Salon Stamp Card</title>
+<title>Shop Connect</title>
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{--bg1:#2a0a1e;--bg2:#57153b;--gold:#e7b84b;--cream:#fff5dc;}
-  *{box-sizing:border-box}
-  body{
-    margin:0;min-height:100vh;display:flex;justify-content:center;align-items:center;
-    padding:18px;font-family:system-ui,sans-serif;color:var(--cream);
-    background:linear-gradient(170deg,var(--bg2),var(--bg1) 70%,#16040f);
-  }
-  .card{
-    width:100%;max-width:420px;background:rgba(255,248,235,.09);
-    border:1px solid rgba(231,184,75,.35);border-radius:26px;padding:22px;
-    box-shadow:0 20px 50px rgba(0,0,0,.35);
-  }
-  h1{margin:0;font-size:1.55rem;color:#ffe7a3;text-align:center;}
-  .sub{text-align:center;opacity:.88;font-size:.9rem;margin:6px 0 14px;}
-  .banner{
-    text-align:center;padding:8px 12px;border-radius:12px;font-size:.85rem;font-weight:700;
-    background:rgba(231,184,75,.16);border:1px solid rgba(231,184,75,.4);color:#ffe7a3;
-    margin-bottom:12px;
-  }
-  .row{display:flex;gap:8px;margin-bottom:10px;}
-  input{
-    flex:1;min-width:0;padding:11px 12px;border-radius:12px;
-    border:1px solid rgba(231,184,75,.35);background:rgba(0,0,0,.28);color:#fff;font-size:1rem;
-  }
-  button{
-    padding:11px 13px;border:0;border-radius:12px;font-weight:700;cursor:pointer;
-    background:var(--gold);color:#2a0a1e;white-space:nowrap;
-  }
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0;}
-  .slot{
-    aspect-ratio:1.15;border-radius:14px;display:grid;place-items:center;font-weight:800;
-    border:1px dashed rgba(231,184,75,.45);background:rgba(0,0,0,.22);font-size:.95rem;
-  }
-  .slot.done{border-style:solid;background:linear-gradient(135deg,#ffe7a3,#e7b84b);color:#2a0a1e;}
-  .slot.free{border-style:solid;border-color:#ffe7a3;background:rgba(231,184,75,.18);color:#ffe7a3;}
-  .slot.free.ready{background:linear-gradient(135deg,#fff2cc,#e7b84b);color:#2a0a1e;}
-  .msg{min-height:20px;font-size:.88rem;color:#ffe7a3;text-align:center;margin-top:6px;}
-  .staff{margin-top:16px;padding-top:14px;border-top:1px solid rgba(231,184,75,.25);}
-  .secondary{background:#fff5dc;color:#2a0a1e;}
-  .note{font-size:.78rem;opacity:.75;text-align:center;margin-top:10px;}
+:root{
+  --bg1:#2a0a1e; --bg2:#57153b; --gold:#e7b84b; --cream:#fff5dc;
+  --card:rgba(255,248,235,.09); --border:rgba(231,184,75,.32);
+}
+*{box-sizing:border-box}
+body{
+  margin:0; min-height:100vh; display:flex; justify-content:center;
+  padding:24px 16px 36px; color:var(--cream);
+  font-family:"Plus Jakarta Sans",system-ui,sans-serif;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(231,184,75,.22), transparent 55%),
+    linear-gradient(170deg, var(--bg2) 0%, var(--bg1) 65%, #16040f 100%);
+}
+.wrap{width:100%; max-width:420px; text-align:center}
+.hero{
+  padding:26px 20px 22px; border-radius:28px;
+  background:var(--card); border:1px solid var(--border);
+  backdrop-filter:blur(12px);
+  box-shadow:0 20px 50px rgba(0,0,0,.35);
+}
+.avatar{
+  width:78px; height:78px; margin:0 auto 14px; border-radius:50%;
+  display:grid; place-items:center; font-size:2rem; font-weight:800; color:#2a0a1e;
+  background:linear-gradient(135deg,#ffe7a3,#e7b84b 55%,#b87a1c);
+  box-shadow:0 0 0 4px rgba(231,184,75,.22);
+}
+h1{
+  margin:0; font-family:"Rozha One",serif; font-weight:400; font-size:2.1rem; line-height:1.12;
+  color:#fff2cc; letter-spacing:.3px;
+}
+.sub{margin:8px 0 0; font-size:.95rem; color:rgba(255,245,220,.78)}
+.list{display:flex; flex-direction:column; gap:12px; margin-top:16px}
+.item{
+  display:flex; align-items:center; gap:14px; text-decoration:none; color:var(--cream);
+  padding:14px 16px; border-radius:20px; text-align:left;
+  background:rgba(255,255,255,.07); border:1px solid rgba(255,245,220,.14);
+  transition:transform .18s ease, border-color .18s ease, background .18s ease;
+}
+.item.hidden{display:none}
+.item:hover{transform:translateY(-2px); border-color:var(--gold); background:rgba(255,255,255,.12)}
+.ico{
+  width:46px; height:46px; border-radius:14px; display:grid; place-items:center; flex:none;
+  font-weight:800; font-size:1.15rem; color:#fff;
+}
+.ig{background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af)}
+.wa{background:#25d366}
+.upi{background:#5f259f}
+.review{background:linear-gradient(135deg,#4285F4,#34A853)}
+.stamp{background:linear-gradient(135deg,#e7b84b,#b87a1c); color:#2a0a1e}
+.item strong{display:block; font-size:1.02rem}
+.item small{display:block; font-size:.84rem; color:rgba(255,245,220,.72)}
+.upi-box{
+  margin-top:14px; padding:12px 14px; border-radius:16px;
+  background:rgba(0,0,0,.22); border:1px dashed rgba(231,184,75,.45);
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+}
+.upi-box span{font-size:.88rem; word-break:break-all; color:#ffe7a3}
+.copy{
+  border:0; border-radius:10px; padding:8px 12px; font-weight:700; cursor:pointer;
+  background:var(--gold); color:#2a0a1e; flex:none;
+}
 </style>
 </head>
 <body>
-<div class="card">
-  <h1 id="shopName">Salon Loyalty Card</h1>
-  <div class="sub" id="rewardText">6 cuts ke baad 7th haircut FREE</div>
-  <div class="banner" id="banner">10-digit mobile number daal kar Check dabayein</div>
+<div class="wrap">
+  <div class="hero">
+    <div class="avatar" id="avatar">S</div>
+    <h1 id="name">Shop Name</h1>
+    <p class="sub" id="tagline">Humse yahan connect karein</p>
 
-  <div class="row">
-    <input id="phone" type="tel" maxlength="10" placeholder="Mobile number (10 digits)">
-    <button id="checkBtn" type="button">Check</button>
-  </div>
-  <div class="row">
-    <input id="customerName" type="text" maxlength="40" placeholder="Customer ka naam (optional)">
-  </div>
-
-  <div class="grid" id="grid"></div>
-  <div class="msg" id="status">Stamps: 0 / 6</div>
-
-  <div class="staff">
-    <div class="sub" style="margin:0 0 8px;">Barber Counter Controls</div>
-    <div class="row">
-      <input id="pin" type="password" maxlength="6" placeholder="Barber PIN">
-      <button id="addBtn" type="button">+1 Cut</button>
-      <button id="redeemBtn" class="secondary" type="button">Free Redeem</button>
+    <div class="list">
+      <a class="item" id="igLink" target="_blank" rel="noopener">
+        <div class="ico ig">IG</div>
+        <div><strong>Instagram</strong><small>Follow karein</small></div>
+      </a>
+      <a class="item" id="waLink" target="_blank" rel="noopener">
+        <div class="ico wa">WA</div>
+        <div><strong>WhatsApp</strong><small>Message bhejein</small></div>
+      </a>
+      <a class="item" id="upiLink">
+        <div class="ico upi">₹</div>
+        <div><strong>Pay via UPI</strong><small>GPay, PhonePe, Paytm</small></div>
+      </a>
+      <a class="item" id="reviewLink" target="_blank" rel="noopener">
+        <div class="ico review">G</div>
+        <div><strong>Google Reviews</strong><small>Apna anubhav share karein</small></div>
+      </a>
+      <a class="item hidden" id="stampLink">
+        <div class="ico stamp">★</div>
+        <div><strong>Loyalty Stamp Card</strong><small>6 cuts = 7th haircut FREE</small></div>
+      </a>
     </div>
-    <div class="msg" id="msg"></div>
-  </div>
 
-  <div class="note">Rule: 1 saal me 6 stamps poore na hone par stamps expire/reset ho jaate hain.</div>
+    <div class="upi-box">
+      <span id="upiText">UPI ID load ho rahi hai...</span>
+      <button class="copy" id="copyBtn" type="button">Copy</button>
+    </div>
+  </div>
 </div>
 
 <script>
-const API = "https://long-haze-2dfc.hiteshbhoi700.workers.dev";
-const params = new URLSearchParams(location.search);
-const shop = (params.get("shop") || "royal-salon").toLowerCase();
-let goal = 6;
+(function(){
+  var q = new URLSearchParams(location.search);
+  var shop = (q.get("shop") || "royal-salon").replace(/[^a-zA-Z0-9_-]/g, "") || "royal-salon";
 
-function renderSlots(stamps, g = goal, name = "", phone = "") {
-  const grid = document.getElementById("grid");
-  grid.innerHTML = "";
-  for (let i = 1; i <= g; i++) {
-    const d = document.createElement("div");
-    d.className = "slot" + (i <= stamps ? " done" : "");
-    d.textContent = i <= stamps ? `★ ${i}` : `Cut ${i}`;
-    grid.appendChild(d);
-  }
-  const freeSlot = document.createElement("div");
-  const ready = stamps >= g;
-  freeSlot.className = "slot free" + (ready ? " ready" : "");
-  freeSlot.textContent = ready ? "FREE ★" : "7th FREE";
-  grid.appendChild(freeSlot);
+  fetch("./shops/" + encodeURIComponent(shop) + ".json", { cache: "no-store" })
+    .then(function(r){ if(!r.ok) throw new Error(); return r.json(); })
+    .then(function(cfg){
+      document.title = (cfg.name || "Shop") + " – Connect";
+      document.getElementById("name").textContent = cfg.name || "Shop";
+      document.getElementById("avatar").textContent = (cfg.name || "S").trim().charAt(0).toUpperCase();
+      if(cfg.tagline) document.getElementById("tagline").textContent = cfg.tagline;
+      if(cfg.instagram) document.getElementById("igLink").href = cfg.instagram;
+      if(cfg.whatsapp) document.getElementById("waLink").href = cfg.whatsapp;
 
-  const label = name ? `${name}${phone ? ` (${phone})` : ""} — ` : "";
-  document.getElementById("status").textContent = `${label}Stamps: ${stamps} / ${g}`;
-  document.getElementById("banner").textContent = ready
-    ? "7th Haircut FREE unlocked! Counter par redeem karwayein."
-    : `${Math.max(0, g - stamps)} aur cuts par 7th haircut FREE`;
-}
-renderSlots(0, 6);
+      if(cfg.googleReviewUrl){
+        document.getElementById("reviewLink").href = cfg.googleReviewUrl;
+      } else {
+        document.getElementById("reviewLink").classList.add("hidden");
+      }
 
-async function loadCard() {
-  const phone = document.getElementById("phone").value.trim();
-  const msg = document.getElementById("msg");
-  msg.textContent = "Loading...";
-  const res = await fetch(`${API}/api/card?shop=${encodeURIComponent(shop)}&phone=${encodeURIComponent(phone)}`);
-  const data = await res.json();
-  if (!res.ok) { msg.textContent = data.error || "Error"; return; }
-  goal = data.shop.goal || 6;
-  document.getElementById("shopName").textContent = data.shop.name;
-  document.getElementById("rewardText").textContent = `Reward: ${data.shop.reward_text}`;
-  if (data.customerName) document.getElementById("customerName").value = data.customerName;
-  renderSlots(data.stamps, goal, data.customerName, phone);
-  msg.textContent = data.expiredReset
-    ? "1 saal pura hone par purane stamps expire ho gaye."
-    : `Redeemed: ${data.redeemedCount} baar`;
-}
+      if(cfg.showStampCard){
+        var stampEl = document.getElementById("stampLink");
+        stampEl.href = cfg.stampUrl || ("./stamp-card.html?shop=" + encodeURIComponent(shop));
+        stampEl.classList.remove("hidden");
+      }
 
-async function staffAction(endpoint) {
-  const phone = document.getElementById("phone").value.trim();
-  const name = document.getElementById("customerName").value.trim();
-  const pin = document.getElementById("pin").value.trim();
-  const msg = document.getElementById("msg");
-  const res = await fetch(`${API}${endpoint}`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ shop, phone, name, pin })
-  });
-  const data = await res.json();
-  if (!res.ok) { msg.textContent = data.error || "Failed"; return; }
-  if (data.customerName) document.getElementById("customerName").value = data.customerName;
-  renderSlots(data.stamps, goal, data.customerName, phone);
-  msg.textContent = endpoint.includes("redeem")
-    ? "7th Free Haircut redeem ho gaya!"
-    : (data.freeReady ? "6/6 poore! Ab 7th haircut FREE hai." : "+1 Stamp lag gaya!");
-}
-
-document.getElementById("checkBtn").onclick = loadCard;
-document.getElementById("addBtn").onclick = () => staffAction("/api/stamp");
-document.getElementById("redeemBtn").onclick = () => staffAction("/api/redeem");
+      var upi = cfg.upiId || "";
+      document.getElementById("upiText").textContent = upi ? ("UPI: " + upi) : "UPI ID set nahi hai";
+      if(upi){
+        var payName = encodeURIComponent(cfg.name || "Shop");
+        document.getElementById("upiLink").href = "upi://pay?pa=" + encodeURIComponent(upi) + "&pn=" + payName + "&cu=INR";
+      }
+      document.getElementById("copyBtn").onclick = function(){
+        if(!upi) return;
+        navigator.clipboard && navigator.clipboard.writeText(upi);
+        this.textContent = "Copied";
+        var btn = this;
+        setTimeout(function(){ btn.textContent = "Copy"; }, 1400);
+      };
+    })
+    .catch(function(){
+      document.getElementById("name").textContent = "Shop config nahi mili";
+    });
+})();
 </script>
 </body>
 </html>
